@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defesa do Modelo PaaS - TechSoluções Ltda.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#8B5CF6',
+                        accent: '#10B981',
+                        background: '#F3F4F6',
+                        foreground: '#1F2937',
+                        muted: '#F9FAFB',
+                        destructive: '#EF4444',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-in': 'slideIn 0.3s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .slide.active {
+            display: flex;
+        }
+        
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        
+        .cloud-icon {
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .float-animation {
+            animation: float 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen p-4 md:p-8">
+    <div class="max-w-6xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden">
+        <!-- Header -->
+        <header class="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-6 relative">
+            <div class="absolute top-4 right-4 float-animation">
+                <i class="fas fa-cloud text-white text-4xl cloud-icon"></i>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-bold">TechSoluções Ltda. - Estudo de Caso</h1>
+            <p class="mt-2 text-blue-100">Defesa do Modelo PaaS (Platform as a Service)</p>
+            
+            <!-- Progress Bar -->
+            <div class="w-full bg-blue-700 h-2 rounded-full mt-4">
+                <div id="progress-bar" class="progress-bar bg-accent h-2 rounded-full" style="width: 12.5%"></div>
+            </div>
+        </header>
+
+        <!-- Slides Container -->
+        <div class="p-4 md:p-8 min-h-[70vh] relative">
+            <!-- Slide 1 - Introdução -->
+            <div class="slide active flex flex-col md:flex-row gap-6 md:gap-8">
+                <div class="flex-1">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
+                        Debate: Modelos de Computação em Nuvem
+                    </h2>
+                    <p class="text-lg text-blue-600 font-semibold mb-4">Grupo 2: Defesa do PaaS (Platform as a Service)</p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        TechSoluções Ltda. é uma empresa de e-commerce em crescimento que enfrenta desafios de infraestrutura, segurança e escalabilidade.
+                        O modelo PaaS oferece a solução ideal para seus problemas.
+                    </p>
+                    <div class="mt-8 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                        <p class="text-sm text-blue-700">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            Use as setas ou os botões abaixo para navegar pela apresentação
+                        </p>
+                    </div>
+                </div>
+                <div class="flex-1 flex justify-center items-center">
+                    <img 
+                        src="https://placeholder-image-service.onrender.com/image/500x300?prompt=Business%20team%20discussing%20cloud%20technology%20and%20digital%20transformation&id=slide1" 
+                        alt="Equipe de negócios discutindo tecnologia em nuvem e transformação digital"
+                        class="w-full max-w-md rounded-lg shadow-md"
+                    />
+                </div>
+            </div>
+
+            <!-- Slide 2 - O que é PaaS? -->
+            <div class="slide flex flex-col md:flex-row gap-6 md:gap-8">
+                <div class="flex-1">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
+                        O que é PaaS?
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Plataforma como Serviço oferece um ambiente completo para desenvolvimento, execução e gerenciamento de aplicativos sem a complexidade de construir e manter a infraestrutura.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-gray-700">Infraestrutura gerenciada pelo provedor</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-gray-700">Foco no desenvolvimento de aplicações</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-gray-700">Middleware, ferramentas de desenvolvimento e serviços de banco de dados</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="flex-1 flex justify-center items-center">
+                    <img 
+                        src="https://placeholder-image-service.onrender.com/image/400x250?prompt=Cloud%20platform%20architecture%20showing%20application%20development%20layers&id=slide2" 
+                        alt="Arquitetura de plataforma em nuvem mostrando camadas de desenvolvimento de aplicativos"
+                        class="w-full max-w-md rounded-lg shadow-md"
+                    />
+                </div>
+            </div>
+
+            <!-- Slide 3 - Vantagens de Custo -->
+            <div class="slide flex flex-col md:flex-row gap-6 md:gap-8">
+                <div class="flex-1">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
+                        Vantagens de Custo
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        O modelo PaaS oferece economia significativa para a TechSoluções:
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2 mt-1"><i class="fas fa-dollar-sign"></i></span>
+                            <span class="text-gray-700">Elimina custos de aquisição e manutenção de hardware</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2 mt-1"><i class="fas fa-dollar-sign"></i></span>
+                            <span class="text-gray-700">Pagamento conforme o uso (pay-as-you-go)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2 mt-1"><i class="fas fa-dollar-sign"></i></span>
+                            <span class="text-gray-700">Redução de custos com equipe especializada em infraestrutura</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2 mt-1"><i class="fas fa-dollar-sign"></i></span>
+                            <span class="text-gray-700">Economia em atualizações e licenças de software</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="flex-1 flex justify-center items-center">
+                    <img 
+                        src="https://placeholder-image-service.onrender.com/image/400x250?prompt=Financial%20savings%20chart%20showing%20cost%20reduction%20with%20cloud%20services&id=slide3" 
+                        alt="Gráfico de economia financeira mostrando redução de custos com serviços em nuvem"
+                        class="w-full max-w-md rounded-lg shadow-md"
+                    />
+                </div>
+            </div>
+
+            <!-- Slide 4 - Segurança -->
+            <div class="slide flex flex-col md:flex-row gap-6 md:gap-8">
+                <div class="flex-1">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
+                        Segurança no PaaS
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Proteção robusta para dados sensíveis dos clientes:
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1"><i class="fas fa-shield-alt"></i></span>
+                            <span class="text-gray-700">Criptografia de dados em repouso e em trânsito</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1"><i class="fas fa-shield-alt"></i></span>
+                            <span class="text-gray-700">Backups automáticos e recuperação de desastres</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1"><i class="fas fa-shield-alt"></i></span>
+                            <span class="text-gray-700">Conformidade com regulamentações (LGPD, PCI DSS)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1"><i class="fas fa-shield-alt"></i></span>
+                            <span class="text-gray-700">Atualizações de segurança automáticas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1"><i class="fas fa-shield-alt"></i></span>
+                            <span class="text-gray-700">Monitoramento contínuo contra ameaças</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="flex-1 flex justify-center items-center">
+                    <img 
+                        src="https://placeholder-image-service.onrender.com/image/400x250?prompt=Digital%20security%20shield%20protecting%20servers%20and%20data%20centers&id=slide4" 
+                        alt="Escudo de segurança digital protegendo servidores e centros de dados"
+                        class="w-full max-w-md rounded-lg shadow-md"
+                    />
+                </div>
+            </div>
+
+            <!-- Slide 5 - Escalabilidade -->
+            <div class="slide flex flex-col md:flex-row gap-6 md:gap-8">
+                <div class="flex-1">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
+                        Flexibilidade e Escalabilidade
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Capacidade de crescimento com a demanda da TechSoluções:
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-2 mt-1"><i class="fas fa-expand-arrows-alt"></i></span>
+                            <span class="text-gray-700">Escalabilidade automática durante picos (Black Friday, Natal)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-2 mt-1"><i class="fas fa-expand-arrows-alt"></i></span>
+                            <span class="text-gray-700">Implantações rápidas de novas funcionalidades</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-2 mt-1"><i class="fas fa-expand-arrows-alt"></i></span>
+                            <span class="text-gray-700">Integração simplificada com serviços de BI e analytics</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-2 mt-1"><i class="fas fa-expand-arrows-alt"></i></span>
+                            <span class="text-gray-700">Suporte a múltiplas linguagens e frameworks</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="flex-1 flex justify-center items-center">
+                    <img 
+                        src="https://placeholder-image-service.onrender.com/image/400x250?prompt=Scalable%20cloud%20infrastructure%20expanding%20to%20meet%20growing%20demand&id=slide5" 
+                        alt="Infraestrutura de nuvem escalável expandindo para atender à demanda crescente"
+                        class="w-full max-w-md rounded-lg shadow-md"
+                    />
+                </div>
+            </div>
+
+            <!-- Slide 6 - Perfil da Equipe -->
+            <div class="slide flex flex-col md:flex-row gap-6 md:gap-8">
+                <div class="flex-1">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
+                        Perfil da Equipe de TI
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Ideal para equipes focadas em desenvolvimento:
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2 mt-1"><i class="fas fa-users"></i></span>
+                            <span class="text-gray-700">Remove a complexidade de gerenciar infraestrutura</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2 mt-1"><i class="fas fa-users"></i></span>
+                            <span class="text-gray-700">Permite focar no desenvolvimento de aplicações de e-commerce</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2 mt-1"><i class="fas fa-users"></i></span>
+                            <span class="text-gray-700">Reduz a necessidade de especialistas em infraestrutura</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2 mt-1"><i class="fas fa-users"></i></span>
+                            <span class="text-gray-700">Facilita a colaboração entre desenvolvedores</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="flex-1 flex justify-center items-center">
+                    <img 
+                        src="https://placeholder-image-service.onrender.com/image/400x250?prompt=Development%20team%20collaborating%20on%20software%20projects%20with%20cloud%20services&id=slide6" 
+                        alt="Equipe de desenvolvimento colaborando em projetos de software com serviços em nuvem"
+                        class="w-full max-w-md rounded-lg shadow-md"
+                    />
+                </div>
+            </div>
+
+            <!-- Slide 7 - Foco Estratégico -->
+            <div class="slide flex flex-col md:flex-row gap-6 md:gap-8">
+                <div class="flex-1">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
+                        Foco Estratégico da Empresa
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Alinhamento com os objetivos de negócio da TechSoluções:
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-2 mt-1"><i class="fas fa-bullseye"></i></span>
+                            <span class="text-gray-700">Permite focar no core business (e-commerce)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-2 mt-1"><i class="fas fa-bullseye"></i></span>
+                            <span class="text-gray-700">Acelera o time-to-market para novas features</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-2 mt-1"><i class="fas fa-bullseye"></i></span>
+                            <span class="text-gray-700">Facilita a implementação de sistema de BI para análise de vendas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-2 mt-1"><i class="fas fa-bullseye"></i></span>
+                            <span class="text-gray-700">Suporta inovação contínua com menos restrições técnicas</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="flex-1 flex justify-center items-center">
+                    <img 
+                        src="https://placeholder-image-service.onrender.com/image/400x250?prompt=Business%20strategy%20meeting%20with%20digital%20transformation%20charts%20and%20graphs&id=slide7" 
+                        alt="Reunião de estratégia de negócios com gráficos e apresentações de transformação digital"
+                        class="w-full max-w-md rounded-lg shadow-md"
+                    />
+                </div>
+            </div>
+
+            <!-- Slide 8 - Conclusão -->
+            <div class="slide flex flex-col md:flex-row gap-6 md:gap-8">
+                <div class="flex-1">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
+                        Conclusão
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        O PaaS é a escolha ideal para a TechSoluções porque:
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1"><i class="fas fa-check-double"></i></span>
+                            <span class="text-gray-700">Oferece o melhor custo-benefício para o orçamento limitado</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1"><i class="fas fa-check-double"></i></span>
+                            <span class="text-gray-700">Fornece segurança robusta para dados sensíveis</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1"><i class="fas fa-check-double"></i></span>
+                            <span class="text-gray-700">Permite escalabilidade para momentos de pico de vendas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1"><i class="fas fa-check-double"></i></span>
+                            <span class="text-gray-700">Alinha-se com o perfil da equipe de TI existente</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1"><i class="fas fa-check-double"></i></span>
+                            <span class="text-gray-700">Suporta o foco estratégico no negócio de e-commerce</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="flex-1 flex justify-center items-center">
+                    <img 
+                        src="https://placeholder-image-service.onrender.com/image/400x250?prompt=Successful%20business%20team%20celebrating%20cloud%20migration%20and%20digital%20transformation&id=slide8" 
+                        alt="Equipe de negócios de sucesso celebrando migração para nuvem e transformação digital"
+                        class="w-full max-w-md rounded-lg shadow-md"
+                    />
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="absolute bottom-4 left-0 right-0 flex justify-between px-4">
+                <button id="prev-btn" class="px-4 py-2 bg-gray-300 text-gray-500 rounded-lg">
+                    <i class="fas fa-arrow-left mr-2"></i>Anterior
+                </button>
+                
+                <button id="next-btn" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                    Próximo<i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Slide Indicators -->
+        <div class="bg-gray-100 p-4 flex justify-center space-x-2">
+            <button data-slide="0" class="slide-indicator w-3 h-3 rounded-full bg-blue-600"></button>
+            <button data-slide="1" class="slide-indicator w-3 h-3 rounded-full bg-gray-400"></button>
+            <button data-slide="2" class="slide-indicator w-3 h-3 rounded-full bg-gray-400"></button>
+            <button data-slide="3" class="slide-indicator w-3 h-3 rounded-full bg-gray-400"></button>
+            <button data-slide="4" class="slide-indicator w-3 h-3 rounded-full bg-gray-400"></button>
+            <button data-slide="5" class="slide-indicator w-3 h-3 rounded-full bg-gray-400"></button>
+            <button data-slide="6" class="slide-indicator w-3 h-3 rounded-full bg-gray-400"></button>
+            <button data-slide="7" class="slide-indicator w-3 h-3 rounded-full bg-gray-400"></button>
+        </div>
+    </div>
+    
+    <!-- Contexto adicional -->
+    <div class="max-w-6xl mx-auto mt-8 bg-white rounded-xl shadow-md p-6">
+        <h3 class="text-xl font-bold text-gray-800 mb-4">Contexto da TechSoluções</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-blue-50 p-4 rounded-lg">
+                <h4 class="font-semibold text-blue-700 mb-2">Desafios Atuais</h4>
+                <ul class="text-sm text-gray-700 space-y-1">
+                    <li><i class="fas fa-server text-blue-500 mr-2"></i>Infraestrutura local não suporta picos de tráfego</li>
+                    <li><i class="fas fa-users text-blue-500 mr-2"></i>Equipe de TI pequena e focada em desenvolvimento</li>
+                    <li><i class="fas fa-shield-alt text-blue-500 mr-2"></i>Necessidade de proteger dados sensíveis</li>
+                    <li><i class="fas fa-coins text-blue-500 mr-2"></i>Orçamento limitado com necessidade de escalabilidade</li>
+                    <li><i class="fas fa-chart-line text-blue-500 mr-2"></i>Implementação futura de sistema de BI</li>
+                </ul>
+            </div>
+            
+            <div class="bg-purple-50 p-4 rounded-lg">
+                <h4 class="font-semibold text-purple-700 mb-2">Por que PaaS é a solução?</h4>
+                <ul class="text-sm text-gray-700 space-y-1">
+                    <li><i class="fas fa-cloud text-purple-500 mr-2"></i>Elimina problemas de infraestrutura física</li>
+                    <li><i class="fas fa-laptop-code text-purple-500 mr-2"></i>Permite à equipe focar no desenvolvimento</li>
+                    <li><i class="fas fa-lock text-purple-500 mr-2"></i>Oferece segurança enterprise-level</li>
+                    <li><i class="fas fa-chart-pie text-purple-500 mr-2"></i>Modelo de custo variável e previsível</li>
+                    <li><i class="fas fa-brain text-purple-500 mr-2"></i>Facilita implementação de soluções de BI</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const indicators = document.querySelectorAll('.slide-indicator');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const progressBar = document.getElementById('progress-bar');
+            let currentSlide = 0;
+            
+            // Atualizar a apresentação
+            function updateSlide() {
+                // Esconder todos os slides
+                slides.forEach(slide => slide.classList.remove('active'));
+                indicators.forEach(indicator => indicator.classList.remove('bg-blue-600'));
+                indicators.forEach(indicator => indicator.classList.add('bg-gray-400'));
+                
+                // Mostrar slide atual
+                slides[currentSlide].classList.add('active');
+                indicators[currentSlide].classList.remove('bg-gray-400');
+                indicators[currentSlide].classList.add('bg-blue-600');
+                
+                // Atualizar barra de progresso
+                progressBar.style.width = `${(currentSlide + 1) * 12.5}%`;
+                
+                // Atualizar botões
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide === slides.length - 1;
+                
+                if (prevBtn.disabled) {
+                    prevBtn.classList.add('bg-gray-300', 'text-gray-500');
+                    prevBtn.classList.remove('bg-blue-500', 'text-white', 'hover:bg-blue-600');
+                } else {
+                    prevBtn.classList.remove('bg-gray-300', 'text-gray-500');
+                    prevBtn.classList.add('bg-blue-500', 'text-white', 'hover:bg-blue-600');
+                }
+            }
+            
+            // Event listeners
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            });
+            
+            // Navegação por indicadores
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    currentSlide = index;
+                    updateSlide();
+                });
+            });
+            
+            // Navegação por teclado
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                } else if (e.key === 'ArrowRight' && currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            });
+            
+            // Inicializar apresentação
+            updateSlide();
+        });
+    </script>
+</body>
+</html>
